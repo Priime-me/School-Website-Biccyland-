@@ -1,0 +1,21 @@
+<IfModule mod_negotiation.c>
+    Options -MultiViews
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # 1. Do not rewrite real existing files or directories (e.g. css, js, images, api.php)
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # 2. Automatically append .php to extensionless requests if the .php file exists
+    RewriteCond %{REQUEST_FILENAME}.php -f
+    RewriteRule ^(.*)$ $1.php [L]
+
+    # 3. Optional: Externally redirect users who manually type .php in the URL to clean URLs
+    RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/+(.*)\.php[\s?]
+    RewriteRule ^(.+)\.php$ /$1 [R=301,L]
+</IfModule>

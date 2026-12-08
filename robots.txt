@@ -1,0 +1,16 @@
+Plaintext
+User-agent: *
+Allow: /
+Allow: /academics
+Allow: /about
+Allow: /gallery
+Allow: /admissions
+Allow: /contact
+
+# Block private backends and API scripts from being indexed
+Disallow: /api.php
+Disallow: /contact_handler.php
+Disallow: /db.php
+
+# Reference your Sitemap
+Sitemap: https://biccylandinternationalschool.com.ng/sitemap.xml
